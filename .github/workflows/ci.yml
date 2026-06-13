@@ -13,6 +13,7 @@ jobs:
             - name: checkout code 
               uses: action/checkout@v4
 
+              #kubentes -step
             - name: Install kubectl
               run: |
                 curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
@@ -22,3 +23,8 @@ jobs:
             - name: Validate Kubernetes YAML
               run: |
                 kubectl apply --dry-run=client -f k8s/                                 
+
+            # dockerimage-build
+            - name: Build Docker image
+              run: |
+                docker build -t kubernetes-app:latest .
